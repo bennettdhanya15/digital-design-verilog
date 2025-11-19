@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBR-AOP Integrated Flowchart (Scrollable)</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        /* New Container Style */
+        .chart-container {
+            /* Ensures horizontal scrolling if the content is too wide */
+            overflow-x: auto; 
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 10px;
+        }
+        .mermaid {
+            /* You can optionally set a large minimum width here if you want the diagram to always be big */
+            /* min-width: 1200px; */ 
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Novel Integrated Water Treatment System Flowchart</h1>
+
+    <div class="chart-container"> 
+        <div class="mermaid">
+            graph TD
+                A[Influent Wastewater] --> B(Screening &amp; Equalization)
+                B --> C{MBR Tank: Biological Degradation}
+
+                subgraph MBR-AOP Hybrid Core
+                    C -->|1. Biological Treatment| D[Submerged Membrane Filtration]
+                    C -->|2. Chemical Recirculation| E(Dosing: H2O2 &amp; UV Light)
+
+                    D --> F(MBR Permeate - High Quality)
+                    E --> G[AOP Reactor: Radical Generation $\bullet$OH]
+                    G --> H{AOP Treated Stream}
+
+                    H -->|Biodegradability Enhanced| C
+                end
+
+                F --> I[Post-Treatment Disinfection: e.g., Chlorine]
+                I --> J[Reclaimed Water for Reuse]
+
+                style C fill:#f9f,stroke:#333,stroke-width:2px
+                style G fill:#ff9,stroke:#333,stroke-width:2px
+                style J fill:#afa,stroke:#333,stroke-width:2px
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,198 @@
+vlsi -very large scale integration
+ssi-small scale integration
+msi-medium scale intergration
+lsi-large scale integration
+ulsi-ultra large scale integration
+power consumption should be low,efficiency high,area should be low,heat dissipiation low,speed
+vlsi
+frontend
+backed
+ic fabrication
+ 
+vlsi ic-design /ASIC Flow/Rtl to GDS flow
+
+frontend
+specification
+architectural design'
+rtl coding and functional diagram
+logic synthesis
+logic verification and testing
+backend:
+physical design
+physical verification and sign off
+fabrication
+packaging and testing
+chip
+
+
+FRONTEND-designing and testing part uses VHDL,verilog and other HDL's
+BACKEND-Development & fabrication part
+
+ic fabrication
+start
+oxidation
+photolithography
+etching
+impantation
+metal desposition
+polishing
+EDS
+Dicing
+Die attach
+Wire bonding
+encapsulation
+testing
+packaging
+
+
+VERILOG-day1
+
+2 TYPES
+**VHDL-**VERILOG HARDWARE DESCRIPTION LANGUAGE-EASIER-DERIVED FROM C LANGUAGE
+**VHSIC HDL-**VERY HIGH SPEED UNTEGRATED CIRCUITS HARDWARE DISCRIPTION LANGUAGE-COMPLEX COMPARED-pascal and ada language
+
+WHY HDL IS CALLED HDL?
+has construct to support hardware structure
+has constructs to implement concept of time
+to implement concurrently running process
+
+Verilog language
+has constructs to implement
+hardware structure using modules
+concept of time using posedge and negedge
+concurrent processes using always,fork,join
+Verilog can implement both concurrent and sequential flow of execution of specific to design needs
+
+Hardware design execution flow
+compilation: process of reading the source code and analyzing the src code and checking for syntax and semantic errors;
+elaboration: process that binds module to module instances, builds the model hierarchy ,computers parameters values, resolves hierarchical name, establishes net connectivity and prepares all this for simulation
+simulation: process by witch the coded is turned into a signal
+has only static data
+memory is allocated for data at compile time
+this memory cant be changed during run time
+
+hardware design requirements
+there is a need for a language which has constructs to support below requirements
+block with input and output ports
+concept of state, changing with time
+implement concurrently running process
+concepts of time
+implementation storage elements
+
+
+Verilog value set
+0:low/false condition
+1:high/true condition
+x: unknown logic level/when 1 input is given and the other is not given(metastable state)
+z: high impedance level /irregular connection between the wires
+
+metastable state :the output is either 0 or 1
+
+
+binary to octal-divide the numbers into 3 -101| 010-52
+binary to hexadecimal-divide the num into 4-10|1010-2A
+octal to hexamdecimal or vice versa is not possible-therefore change in to decimal and convert
+
+Verilog basics
+
+vector data value assignment
+<size><radix><value>
+eg:32'h1F2F_3F4F
+UNDERSCORE IS USEED FOR READABILITY
+8'HAX same as 8'b1010
+12'03zx7 is the same as 12'b011_zzz_xxx_111
+
+implementing connections in a hardware
+
+continuous driven :
+represented using nets( wire,wand,wor and tri)
+
+
+driven at discrete point of time:
+represented using register/(if i give no input data the output will be prev data)
+
+
+eda playground
+implementation of and gate
+registers
+variables that store value
+do not represent real hardware but real hardware can be implemented with registers
+reg A,C//declaration
+
+A=1;
+C=A; C GETS THE LOGIC VALUE 1
+A=0; C IS STILL 1
+C=0; C IS NOW 0
+REGISTER VALUES ARE UPDATED EXPLICITELY
+
+Vectors
+wire[3:0] busA;
+reg[1:4] busB;
+reg[1:0] busC;
+
+SLICE MANAGEMENT
+
+BusC = busA[2:1];
+
+INTEGER AND REAL DATA TYPE:
+DECLARATION
+integer i,k;
+real r;
+i=1;//assignment occur inside procedure
+r=2.9
+k=r; //r is rounded to 3
+
+time data type
+special data type for measuring time
+
+declaration
+time my_time;
+use inside procedure:
+my_time =$time;//get current sim time
+simulation runs at simulation time and not real time
+
+ARRAYS
+syntax
+integer count[1:5];//5 integers
+reg var[-15:16]//15+1+16=32 1 bit reg
+ref[7:0] mem[0:1023];
+ACCESING ARRAY ELEMENT
+entire element:mem[10] = 8'b 10101010;
+element subfield(needs temp storage);
+reg[7:0]temp
+
+
+strings
+implemented with reg:
+reg[8*13:1] sting_val;//can hold upto 13 chars
+string_val="hello Verilog";
+string_val="hello";
+string_val="i am overflowed";//"i" is truncated
+escaped chars:
+\n newline
+\t tab
+
+&&-->logical and
+||-->logical or
+| --> logical not
+oprands evaluated to ONE bit value:0,1 0r x
+result is one bit value 0,1,0r x ;
+
+inital begin:
+//$display("1'b1 && 1'b1 = %b", (1'b1 && 1'b1));
+$display("1'b1 && 1'b1 = %b", (1'b1 && 1'b0));
+$display("1'b1 && 1'b1 = %b", (1'b0 && 1'b1));
+$display("1'b1 && 1'b1 = %b", (1'b1 && 1'b1));
+
+logical or
+$display("1'b1 || 1'b1 = %b", (1'b1 && 1'b1));
+logical negation
+$display("! 1'b1 & 1'b1 = %b", (! 1'b1));
+
+bitwise operator
+and = &
+or =|
+not=~
+Xor=^
+xnor=~^ or ~^
+
